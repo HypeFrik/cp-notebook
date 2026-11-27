@@ -1,36 +1,64 @@
+// Complexity: O(log N) for split and merge
+//
+// empty treap: Treap* tr = nullptr;
+// insert v at x: [l, r] = split(tr, x), m = Treap(v), merge lmr
+// delete at x: [l, r] = split(tr, x), [m, r] = split(r, 1), merge lr
+// lazy prop: propagate every time a node is accessed
+
 mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
-template<typename Elm> struct Treap {
-  struct Node {
-    Elm val, sum; int prior, sz; Node *le, *ri;
-    Node(Elm val) : val(val), sum(val), prior(rng()), sz(1),
-        le(nullptr), ri(nullptr) {}
-    void update() {
-      sum = val; sz = 1;
-      if (le) {sum += le->sum; sz += le->sz;}
-      if (ri) {sum += ri->sum; sz += ri->sz;}
-    }
-  };
 
-  Node *root;
-  Treap() : root(nullptr) {}
-  int getSize(Node *T) { return (T ? T->sz : 0); }
+using Key = int;
 
-  void split(Node *T, Node *&L, Node *&R, int pos, int add = 0) {
-    // splits T into L = [1..pos] and R = [pos+1..sz]
-    if (!T) { L = R = nullptr; return; }
-    int leSz = getSize(T->le);
-    int imp = add + leSz;
-    if (pos > imp) { split(T->ri, T->ri, R, pos, add + 1 + leSz); L = T; }
-    else { split(T->le, L, T->le, pos, add); R = T; }
-    T->update();
-  }
-
-  void merge(Node *&T, Node *L, Node *R) {
-    // merges L and R into T, assuming that all elements in L < R
-    if (!L || !R) { T = (L ? L : R); return; }
-    if (L->prior >= R->prior) { merge(L->ri, L->ri, R); T = L; }
-    else { merge(R->le, L, R->le); T = R; }
-    T->update();
-  }
-  void addElement(Elm val) { Node *N = new Node(val); merge(root, root, N); }
+struct Treap {
+  Key val;
+  Treap* left;
+  Treap* right;
+  int prio, sz;
+  Treap() {}
+  Treap(int _val);
 };
+
+int size(Treap* tr) {
+  return tr ? tr->sz : 0;
+}
+
+void update(Treap* tr) {
+  tr->sz = 1 + size(tr->left) + size(tr->right);
+}
+
+Treap::Treap(Key _val) :
+  val(_val), left(nullptr), right(nullptr), prio(rng()) {
+  update(this);
+}
+
+pair<Treap*, Treap*> split(Treap* tr, int sz) {
+  if(!tr) return {nullptr, nullptr};
+  int left_sz = size(tr->left);
+  if(sz <= left_sz) {
+    auto [left, mid] = split(tr->left, sz);
+    tr->left = mid;
+    update(tr);
+    return {left, tr};
+  } else {
+    auto [mid, right] = split(tr->right, sz - left_sz - 1);
+    tr->right = mid;
+    update(tr);
+    return {tr, right};
+  }
+}
+
+Treap* merge(Treap* l, Treap* r) {
+  if(!l)
+    return r;
+  if(!r)
+    return l;
+  if(l->prio < r->prio) {
+    l->right = merge(l->right, r);
+    update(l);
+    return l;
+  } else {
+    r->left = merge(l, r->left);
+    update(r);
+    return r;
+  }
+}
