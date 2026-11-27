@@ -1,0 +1,56 @@
+\begin{center}
+${\displaystyle g(n) = \sum_{d|n} f(d) \Leftrightarrow f(n) = \sum_{d|n} \mu(d)g(n/d) }$ \\
+\end{center}
+
+\textbf{Other useful formulas} \\
+
+\begin{center}
+${\displaystyle \sum_{d | n} \mu(d) = [ n = 1] }$ (very useful) \\
+
+${\displaystyle g(n) = \sum_{n|d} f(d) \Leftrightarrow f(n) = \sum_{n|d} \mu(d/n)g(d) }$ \\
+
+${\displaystyle g(n) = \sum_{1 \leq m \leq n} f\left(\left\lfloor\frac{n}{m}\right\rfloor\right) \Leftrightarrow f(n) = \sum_{1\leq m\leq n} \mu(m)g\left(\left\lfloor\frac{n}{m}\right\rfloor\right) }$ \\
+\end{center}
+
+\textbf{Well-known equations} \\
+
+\textbf{Equation 1}
+
+\begin{center}
+${  \displaystyle
+    f(n) = \sum_{i = 1}^n \sum_{j = 1}^n [\text{gcd}(i, j) = 1]
+         = \sum_{d = 1}^n \mu(d) \left\lfloor \frac{n}{d} \right\rfloor ^ 2
+ }$ \\
+\end{center}
+
+\textbf{Equation 2}
+
+\begin{center}
+${  \displaystyle
+    f(n) = \sum_{i = 1}^n \sum_{j = 1}^n \text{gcd}(i, j)
+         = \sum_{l = 1}^n \left\lfloor \frac{n}{l} \right\rfloor ^ 2 \sum_{k | l} k \mu \left( \frac{l}{k} \right)
+ }$ \\
+
+Let ${  \displaystyle
+        g(l) = \sum_{k | l} k \mu \left( \frac{l}{k} \right)
+        \Rightarrow g(p^k) = p^k - p^{k-1}
+     }$ \\
+
+${\displaystyle \Rightarrow f(n) = \sum_{l = 1}^n \left\lfloor \frac{n}{l} \right\rfloor ^ 2 g(l)}$ \\
+\end{center}
+
+\textbf{Equation 3}
+
+\begin{center}
+${  \displaystyle
+    f(n) = \sum_{i = 1}^n \sum_{j = 1}^n \text{lcm}(i, j)
+    = \sum_{l = 1}^n \left( \frac{(1 + \lfloor \frac{n}{l} \rfloor) (\lfloor \frac{n}{l} \rfloor)}{2} \right)^2 \sum_{d | l} \mu(d) ld
+ }$ \\
+
+Let ${  \displaystyle
+        g(l) = \sum_{d | l} \mu(d) ld
+        \Rightarrow g(p^k) = p^k - p^{k+1}
+     }$ \\
+
+${\displaystyle \Rightarrow f(n) = \sum_{l = 1}^n \left( \frac{(1 + \lfloor \frac{n}{l} \rfloor) (\lfloor \frac{n}{l} \rfloor)}{2} \right)^2 g(l)}$ \\
+\end{center}

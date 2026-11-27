@@ -1,0 +1,127 @@
+\textbf{Ordinary Generating Functions}
+
+\begin{center}
+	{\renewcommand{\arraystretch}{1.75}%
+	\begin{tabular}{ |c|c| } 
+		\hline
+		\textbf{Sequence} & \textbf{OGF} \\
+		\hline
+		$1,\,1,\,1,\,1,\,\ldots,\,1,\,\ldots$ & $\frac{1}{1-z}$ \\
+		\hline
+	\end{tabular}} \quad
+\end{center}
+
+\begin{center}
+	{\renewcommand{\arraystretch}{1.75}%
+	\begin{tabular}{ |c|c| } 
+		\hline
+		$0,\,1,\,2,\,3,\,4,\,\ldots,\,N,\,\ldots$ & $\frac{z}{(1-z)^2}$ \\
+		\hline
+		$0,\,0,\,1,\,3,\,6,\,10,\,\ldots,\,{N\choose2},\,\ldots$ & $\frac{z^2}{(1-z)^3}$ \\
+		\hline
+		$0,\,\ldots,\,0,\,1,\,M+1,\,\ldots,\,{N\choose M},\,\ldots$ & $\frac{z^M}{(1-z)^{M+1}}$ \\
+		\hline
+		$1,\,M,\,{M\choose 2}\,\ldots,\,{M\choose N},\,\ldots,\,M,\,1$ & ${(1+z)^M}$ \\
+		\hline
+		$1,\,M+1,\,{M+2\choose2},\,{M+3\choose3},\,\ldots$ & $\frac{1}{(1-z)^{M+1}}$ \\
+		\hline
+		$1,\,0,\,1,\,0,\,\ldots,\,1,\,0,\,\ldots$ & $\frac{1}{ 1-z^2}$ \\
+		\hline
+		$1,\,c,\,c^2,\,c^3,\,\ldots,\,c^N,\,\ldots$ & $\frac{1}{1-cz}$ \\
+		\hline
+		$1,\,1,\,\frac{1}{2!},\,\frac{1}{3!},\,\frac{1}{4!},\,\ldots,\,\frac{1}{ N!},\,\ldots$ & $e^z$ \\
+		\hline
+		$0,\,1,\,\frac{1}{2},\,\frac{1}{3},\,\frac{1}{4},\,\ldots,\,\frac{1}{ N},\,\ldots$ & $\ln\frac{1}{1-z}$ \\
+		\hline
+		$0,\,1,\,1+\frac{1}{2},\,1+\frac{1}{2}+\frac{1}{3},\,\ldots,\,H_N,\,\ldots$ & $\frac{1}{1-z}\ln\frac{1}{1-z}$ \\
+		\hline
+		$0,\,0,\,1,\,3(\frac{1}{2}+\frac{1}{3}),\,4(\frac{1}{2}+\frac{1}{3}+\frac{1}{4}),\,\ldots$ & $\frac{z}{(1-z)^2}\ln\frac{1}{1-z}$ \\
+		\hline
+	\end{tabular}} \quad
+\end{center}
+
+\begin{center}
+	{\renewcommand{\arraystretch}{1.75}%
+	\begin{tabular}{ |c|c| }
+		\hline
+		\textbf{Operation} & \textbf{Result} \\
+		\hline
+		right shift & $zA(z)=\sum_{n\ge1}a_{n-1}z^n$ \\
+		\hline
+		left shift & ${A(z)-a_0\over z}=\sum_{n\ge0}a_{n+1}z^n$ \\
+		\hline
+		index multiply& $A^\prime(z)=\sum_{n\ge0}(n+1)a_{n+1}z^n$ \\
+		\hline
+		index divide& $\int_0^zA(t)dt=\sum_{n\ge1}{a_{n-1}\over n}z^n$ \\
+		\hline
+		scaling & $A(\lambda z)=\sum_{n\ge0}\lambda^na_nz^n$ \\
+		\hline
+		addition & $A(z)+B(z)=\sum_{n\ge0}(a_n+b_n)z^n$ \\
+		\hline
+		difference & ${(1-z)A(z)}=a_0+\sum_{n\ge1}(a_n-a_{n-1})z^n$ \\
+		\hline
+		convolution & ${A(z)B(z)}=\sum_{n\ge0}\Bigl(\,\sum_{0\le k\le n}a_kb_{n-k}\Bigr)z^n$ \\
+		\hline
+		partial sum & ${A(z)\over1-z}=\sum_{n\ge0}\Bigl(\,\sum_{0\le k\le n}a_k\Bigr)z^n$ \\
+		\hline
+	\end{tabular}} \quad
+\end{center}
+
+\textbf{Exponential Generating Functions}
+
+\begin{center}
+	{\renewcommand{\arraystretch}{1.75}%
+	\begin{tabular}{ |c|c| }
+		\hline
+		\textbf{Sequence} & \textbf{EGF} \\
+		\hline
+		$1,\,1,\,1,\,1,\,\ldots,\,1,\,\ldots$ & $e^z$ \\
+		\hline
+		$0,\,1,\,2,\,3,\,4,\,\ldots,\,N,\,\ldots$ & $ze^z$ \\
+		\hline
+		$0,\,0,\,1,\,3,\,6,\,10,\,\ldots,\,{N\choose2},\,\ldots$ & $\frac{1}{2}z^2e^z$ \\
+		\hline
+		$\qquad0,\,\ldots,\,0,\,1,\,M+1,\,\ldots,\,{N\choose M},\,\ldots\qquad$ & $\frac{1}{ M!}z^Me^z$ \\
+		\hline
+		$1,\,0,\,1,\,0,\,\ldots,\,1,\,0,\,\ldots$ & $\qquad\frac{1}{2}(e^z+e^{-z})$ \\
+		\hline
+% 	\end{tabular}} \quad
+% \end{center}
+
+% \begin{center}
+% 	{\renewcommand{\arraystretch}{1.75}%
+% 	\begin{tabular}{ |c|c| }
+% 		\hline
+		$1,\,c,\,c^2,\,c^3,\,\ldots,\,c^N,\,\ldots$ & $e^{cz}$ \\
+		\hline
+		$0,\,1,\,\frac{1}{2},\,\frac{1}{3},\,\ldots,\,\frac{1}{ N+1},\,\ldots$ & ${e^z- \frac{1}{ z}}$ \\
+		\hline
+		$1,\,2,\,6,\,24,\,\ldots,\,N!,\,\ldots$ & ${\frac{1}{ 1-z}}$ \\
+		\hline
+	\end{tabular}} \quad
+\end{center}
+
+\begin{center}
+	{\renewcommand{\arraystretch}{1.75}%
+	\begin{tabular}{ |c|c| }
+		\hline
+		\textbf{Operation} & \textbf{Result} \\
+		\hline
+		right shift & $\int_0^zA(t)dt=\sum_{n\ge1}a_{n-1}\frac{z^n}{ n!}$ \\
+		\hline
+		left shift & $A^\prime(z)=\sum_{n\ge0}a_{n+1}\frac{z^n}{ n!}$ \\
+		\hline
+		index multiply & $zA(z)=\sum_{n\ge0}na_{n-1}\frac{z^n}{ n!}$ \\
+		\hline
+		index divide & $(A(z)-A(0))/z = \sum_{n\ge1}\frac{a_{n+1}}{ n+1}\frac{z^n}{ n!}$ \\
+		\hline
+		addition & \makecell{$A(z)+B(z)$ \\ $=\sum_{n\ge0}(a_n+b_n)\frac{z^n}{ n!}$} \\
+		\hline
+		difference & \makecell{$A^\prime(z)-A(z)$ \\ $=\sum_{n\ge0}(a_{n+1}-a_n)\frac{z^n}{ n!}$} \\
+		\hline
+		\makecell{binomial \\ convolution} & \makecell{$\qquad{A(z)B(z)}$ \\ $=\sum_{n\ge0}\biggl(\>\sum_{0\le k\le n}{n\choose k}a_kb_{n-k}\biggr)\frac{z^n}{ n!}\qquad$} \\
+		\hline
+		\makecell{binomial \\ sum} & \makecell{$e^zA(z)$ \\ $=\sum_{n\ge0}\biggl(\>\sum_{0\le k\le n}{n\choose k}a_k\biggr)\frac{z^n}{ n!}$} \\
+		\hline
+	\end{tabular}} \quad
+\end{center}

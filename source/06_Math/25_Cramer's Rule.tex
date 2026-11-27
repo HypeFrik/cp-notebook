@@ -1,0 +1,16 @@
+The solution to
+$$
+\left\{\begin{matrix}
+	a_1x + b_1y + c_1z&= {\color{solarizedRed}d_1}\\
+	a_2x + b_2y + c_2z&= {\color{solarizedRed}d_2}\\
+	a_3x + b_3y + c_3z&= {\color{solarizedRed}d_3}
+\end{matrix}\right.
+$$ is $$
+x = \frac{\begin{vmatrix} {\color{solarizedRed}d_1} & b_1 & c_1 \\ {\color{solarizedRed}d_2} & b_2 & c_2 \\ {\color{solarizedRed}d_3} & b_3 & c_3 \end{vmatrix} } { \begin{vmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \\ a_3 & b_3 & c_3 \end{vmatrix}}, \quad
+y = \frac {\begin{vmatrix} a_1 & {\color{solarizedRed}d_1} & c_1 \\ a_2 & {\color{solarizedRed}d_2} & c_2 \\ a_3 & {\color{solarizedRed}d_3} & c_3 \end{vmatrix}} {\begin{vmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \\ a_3 & b_3 & c_3 \end{vmatrix}}, \quad
+z = \frac { \begin{vmatrix} a_1 & b_1 & {\color{solarizedRed}d_1} \\ a_2 & b_2 & {\color{solarizedRed}d_2} \\ a_3 & b_3 & {\color{solarizedRed}d_3} \end{vmatrix}} {\begin{vmatrix} a_1 & b_1 & c_1 \\ a_2 & b_2 & c_2 \\ a_3 & b_3 & c_3 \end{vmatrix}}.
+$$
+where the determinant of a $3 \times 3$ matrix is
+$$
+\begin{vmatrix} a & b & c \\ d & e & f \\ g & h & i \end{vmatrix}= aei + bfg + cdh - ceg - bdi - afh,
+$$

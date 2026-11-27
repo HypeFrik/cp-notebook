@@ -1,0 +1,10 @@
+$\mathrm{dp}(i, j) = \min_{0 \le k < j} \left( \mathrm{dp}(i-1, k) + C(k+1, j) \right)$ \\
+
+$\textbf{Condition}$ \\
+$\mathrm{opt}(i, j) \le \mathrm{opt}(i, j+1)$ \\
+(fulfilled if $C$ satisfies quadrangle inequality: \\
+$C(a, c) + C(b, d) \succeq C(a, d) + C(b, c)$) \\
+
+$\textbf{How It Works}$ \\
+$f(i, l, r, opt_l, opt_r)$ calculates $\mathrm{dp}(i, m)$ with a value $opt$ \\
+Recurse to $f(i, l, m-1, opt_l, opt)$ and $f(i, m+1, r, opt, opt_r)$

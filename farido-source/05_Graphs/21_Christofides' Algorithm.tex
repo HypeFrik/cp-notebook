@@ -1,0 +1,9 @@
+\textbf{Finding a} $\mathbf{1.5}$\textbf{-approximation of TSP for a graph satisfying the triangle inequality}
+\begin{enumerate}
+    \item Create a minimum spanning tree $T$ of $G$.
+    \item Let $O$ be the set of vertices with odd degree in $T$. By the handshaking lemma, $O$ has an even number of vertices.
+    \item Find a minimum-weight perfect matching $M$ in the subgraph induced in $G$ by $O$.
+    \item Combine the edges of $M$ and $T$ to form a connected multigraph $H$ in which each vertex has even degree.
+    \item Form an Eulerian circuit in $H$.
+    \item Make the circuit found in previous step into a Hamiltonian circuit by skipping repeated vertices.
+\end{enumerate}

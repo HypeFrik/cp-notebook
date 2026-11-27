@@ -1,0 +1,13 @@
+$\mathrm{dp}(l, r) = \min_{l \le k < r} \left( \mathrm{dp}(l, k) + \mathrm{dp}(k+1, r) + C(l, r) \right)$ \\
+
+$\textbf{Condition}$ \\
+$\mathrm{opt}(i, j-1) \le \mathrm{opt}(i, j) \le \mathrm{opt}(i+1, j)$ \\
+This condition is fulfilled when:
+\begin{itemize}
+	\item $C(b, c) \succeq C(a, d)$
+	\item $C$ satisfies quadrangle inequality: $C(a, c) + C(b, d) \succeq C(a, d) + C(b, c)$
+\end{itemize}
+
+$\textbf{How It Works}$ \\
+Process the DP bottom up from small to large length, save the value of $\mathrm{opt}(l, r)$ \\
+When calculating $\mathrm{dp}(l, r)$, only iterate from $\mathrm{opt}(l, r-1)$ to $\mathrm{opt}(l+1, r)$

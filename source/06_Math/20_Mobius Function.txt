@@ -1,0 +1,9 @@
+To compute Mobius, we can use linear sieve.
+mobius[1] = 1
+if i != 1
+  p = lpf[i], lpf is lowest prime factor
+  get the greatest k, s.t. power(p,k) divides i
+  if k = 1, we can use multiplication
+     mobius[i] = mobius[i/p] * mobius[p]
+  else // not square free number
+     mobius[i] = 0

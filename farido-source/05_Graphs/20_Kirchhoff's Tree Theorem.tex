@@ -1,0 +1,6 @@
+\textbf{Finding the number of spanning trees of a graph}
+\begin{enumerate}
+    \item Create the Laplacian matrix $Q$, where $Q_{i, i} = \mathrm{deg}(i)$ and $Q_{i, j} =$ number of edges between nodes $i$ and $j$.
+    \item Remove the first row and column of $Q$.
+    \item Calculate the determinant of $Q$ in $O(N^3)$.
+\end{enumerate}

@@ -1,0 +1,21 @@
+\begin{itemize}
+    \item \textbf{Minimum Vertex Cover}
+
+    Let $E_m$ and $E_0$ be the matched and unmatched edges. Define $T$ as the set of vertices reachable from unmatched vertices in $L$, directing $E_0$ from left to right and $E_m$ from right to left.
+    
+    The minimum vertex cover is $(L \setminus T) \cup (R \cap T)$.
+    
+    \item \textbf{Maximum Independent Set}
+    
+    The maximum independent set is the complement of the minimum vertex cover.
+    
+    \item \textbf{Hall's Marriage Theorem}
+    
+    WLOG $|L| \le |R|$. There exists a perfect matching if and only if each subset of $L$, there are as many reachable vertices in $R$.
+    
+    \item \textbf{Minimum Path Cover}
+    
+    \textbf{If each vertex must be chosen exactly once.} For each vertex $v$ in the DAG, create $v_{\mathrm{out}}$ in $L$ and $v_{\mathrm{in}}$ in $R$. Run MCBM. The edges in the matching are used in the path cover. The size of the minimum path cover is $N - |M|$, where $M$ is the MCBM.
+    
+    \textbf{If each vertex must be chosen at least once.} Create the transitive closure of the DAG, then do as above.
+\end{itemize}
