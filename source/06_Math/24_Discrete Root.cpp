@@ -17,6 +17,7 @@ int generator(int p) {
   }
   return -1;
 }
+// O(min(sqrt(n), gcd(k, n - 1)) log n)
 vector<int> discrete_root(int n, int k, int a) {
   // Finds all numbers x such that x^k = a (mod n)
   if (a == 0) return {0};

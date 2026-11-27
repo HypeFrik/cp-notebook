@@ -63,7 +63,7 @@ Q connect(Q a, Q b) {
   return q;
 }
 
-pair<Q, Q> rec(const vector<P>& s) {
+pair<Q, Q> rec(const vector<P>& s) { // O(N log N)
   if(s.size() <= 3) {
     Q a = makeEdge(s[0], s[1]), b = makeEdge(s[1], s.back());
     if(s.size() == 2) return {a, a->r()};
@@ -102,7 +102,7 @@ pair<Q, Q> rec(const vector<P>& s) {
   return {ra, rb};
 }
 
-vector<P> triangulate(vector<P> pts) {
+vector<P> triangulate(vector<P> pts) { // O(N log N)
   sort(all(pts));
   assert(unique(all(pts)) == pts.end());
   if(pts.size() < 2) return {};

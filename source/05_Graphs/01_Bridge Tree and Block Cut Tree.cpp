@@ -17,7 +17,7 @@ struct TarjanTree {
     edge_id++;
   }
 
-  void dfs(int cur, int prv_edge = -1) {
+  void dfs(int cur, int prv_edge = -1) { // O(V + E)
     disc[cur] = low[cur] = timer++; stk.push_back(cur);
     for (auto [nxt, e] : adj[cur]) {
       if (disc[nxt] == -1) {
@@ -52,7 +52,7 @@ struct TarjanTree {
     }
   }
 
-  void build() {
+  void build() { // O(V + E log E)
     bridge.assign(edge_id + 1, false);
     articulation.assign(n + 1, false);
     for (int i = 1; i <= n; i++) if (disc[i] == -1) dfs(i);

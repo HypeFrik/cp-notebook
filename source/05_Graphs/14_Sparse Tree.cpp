@@ -1,3 +1,4 @@
+// O(K log K + K*qLCA)
 struct SparseTree {
   // Details omitted for conciseness
 

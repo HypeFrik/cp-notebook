@@ -90,6 +90,6 @@ namespace linear_seq {
   }
 }
 using linear_seq::work;
-
+// O(sequence.size^2)
 const vector<int> sequence = {0, 2, 2, 28, 60, 836, 2766};
 int main() { cout << work(sequence, 7) << '\n'; }

@@ -1,4 +1,4 @@
-namespace MillerRabin {
+namespace MillerRabin { // O(log x)
   const vector<ll> primes = { // deterministic up to 2^64 - 1
     2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};
   ll gcd(ll a, ll b) {
@@ -36,7 +36,7 @@ namespace MillerRabin {
   }
 }
 
-namespace PollardRho {
+namespace PollardRho { // O(N^(1/4)logN)
   mt19937_64 generator(chrono::steady_clock::now()
                        .time_since_epoch().count());
   uniform_int_distribution<ll> rand_ll(0, LLONG_MAX);

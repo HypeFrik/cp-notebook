@@ -1,4 +1,4 @@
-namespace MCBM{
+namespace MCBM{ // O(VE)
     int match[MAX];
     bool vis[MAX];
     vi v[MAX];

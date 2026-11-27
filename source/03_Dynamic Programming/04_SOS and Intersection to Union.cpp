@@ -1,4 +1,4 @@
-void SOS(int N, vector<int> &v) {
+void SOS(int N, vector<int> &v) { // O(N * 2 ^ N)
   int M = (1 << N);
   for (int i = 0; i < N; i++) {
     for (int msk = 0; msk < M; msk++) {
@@ -7,7 +7,7 @@ void SOS(int N, vector<int> &v) {
   }
 }
 
-void inverseSOS(int N, vector<int> &v) {
+void inverseSOS(int N, vector<int> &v) { // O(N * 2 ^ N)
   int M = (1 << N);
   for (int msk = 0; msk < M; msk++) {
     if (__builtin_popcount(msk) & 1) v[msk] *= -1;
@@ -18,11 +18,11 @@ void inverseSOS(int N, vector<int> &v) {
   }
 }
 
-vector<int> intersectionToUnion(int N, vector<int> &I) {
-  // I(x)   = intersection of all bits of x
-  // E(x)   = exact value of all bits of x
+vector<int> intersectionToUnion(int N, vector<int> &I) { // O(N * 2 ^ N)
+  // I(x)   = intersection of all bits of x I[x] = (x & i) == x
+  // E(x)   = exact value of all bits of x E[x] = (i == x)
   // inv(x) = elements that are not in the submask of x
-  // U(x)   = union of all bits of x = sum[E(*)] - inv(!x)
+  // U(x)   = union of all bits of x = sum[E(*)] - inv(!x) U[i] = (i & x) == x
   int M = (1 << N);
   vector<int> E, inv, U;
   E = inv = U = vector<int>(M);

@@ -1,4 +1,5 @@
 // finds all solutions to ax = b (mod n)
+// O(log(min(a, n) + gcd(a, n)))
 vi modular_linear_equation_solver(int a, int b, int n) {
   int x, y;
   vi ret;

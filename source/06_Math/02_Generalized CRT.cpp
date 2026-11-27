@@ -4,7 +4,7 @@ ll extgcd(ll a,ll b,ll &x,ll &y){
   y -= a/b*x;
   return d;
 }
-
+// O(log min(m, n))
 ll crt(ll a, ll m, ll b, ll n) {
   if (n > m) {swap(a,b); swap(m,n); }
   ll x, y, g = extgcd(m,n,x,y);

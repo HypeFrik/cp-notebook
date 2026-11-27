@@ -67,7 +67,7 @@ point intersect(point s1, point e1, point s2, point e2) {
   return point(new_x, new_y);
 }
 
-void clip(vector <point>& poly_points,
+void clip(vector <point>& poly_points, // O(V)
           point point1, point point2) {
   vector <point> new_points;
   new_points.clear();
@@ -99,7 +99,7 @@ void clip(vector <point>& poly_points,
   for(int i = 0; i < new_points.size(); i++)
     poly_points.push_back(new_points[i]);
 }
-double area(const vector <point>& P) {
+double area(const vector <point>& P) { // O(V)
   double result = 0.0;
   double x1, y1, x2, y2;
   for(int i = 0; i < P.size() - 1; i++) {
@@ -111,14 +111,14 @@ double area(const vector <point>& P) {
   }
   return fabs(result) / 2;
 }
-void suthHodgClip(vector <point>& poly_points,
+void suthHodgClip(vector <point>& poly_points, // O(NM)
                   vector <point> clipper_points) {
   for(int i = 0; i < clipper_points.size(); i++) {
     int k = (i + 1) % clipper_points.size();
     clip(poly_points, clipper_points[i], clipper_points[k]);
   }
 }
-vector<point> sortku(vector<point> P) {
+vector<point> sortku(vector<point> P) { // O(M log M)
   int P0 = 0;
   int i;
   for(i = 1; i < 3; i++) {

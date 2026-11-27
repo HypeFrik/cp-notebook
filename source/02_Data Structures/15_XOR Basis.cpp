@@ -1,4 +1,4 @@
-// XOR Basis for INC 2025 H
+// XOR Basis for INC 2025 H O(M)
 const auto insert = [&](int x, int idx) -> void {
   for(int b = M - 1; b >= 0; b--) {
     if((x >> b) & 1) {

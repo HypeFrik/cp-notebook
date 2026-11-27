@@ -15,7 +15,7 @@ struct Circle {
   Circle(double _x, double _y, double _r): x(_x), y(_y), r(_r) {}
 };
 
-Circle trivial(const vector<Point>& r) {
+Circle trivial(const vector<Point>& r) { // O(1)
   if(r.size() == 0)
     return Circle(0, 0, -1);
   else if(r.size() == 1)
@@ -41,7 +41,7 @@ Circle trivial(const vector<Point>& r) {
   }
 }
 
-// SHUFFLE THE POINTS FIRST!!!!!!
+// SHUFFLE THE POINTS FIRST!!!!!! O(N)
 Circle welzl(const vector<Point>& p, int idx = 0,
              vector<Point> r = {}) {
   if(idx == (int) p.size() || r.size() == 3)

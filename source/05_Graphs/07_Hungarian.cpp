@@ -8,14 +8,14 @@ template <typename TD> struct Hungarian {
   Hungarian(int _n) : n(_n) {
     adj = vector<vector<TD> >(n, vector<TD> (n, 0));
   }
-  int check(int i) {
+  int check(int i) { // O(N)
     if(vl[i] = 1, fl[i] != -1)
       return q.push_back(fl[i]), vr[fl[i]] = 1;
     while(i != -1)
       swap(i, fr[fl[i] = pre[i]]);
     return 0;
   }
-  void bfs(int s) {
+  void bfs(int s) { // O(N^2)
     slk.assign(n, INF);
     vl.assign(n, 0);
     vr = vl;
@@ -48,7 +48,7 @@ template <typename TD> struct Hungarian {
           return;
     }
   }
-  TD solve() {
+  TD solve() { // O(N^3)
     fl.assign(n, -1);
     fr = fl;
     hl.assign(n, 0);

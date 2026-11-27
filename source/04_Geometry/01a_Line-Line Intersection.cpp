@@ -7,7 +7,7 @@
 // if c == 0: P = (0, 0),   Q = (1, -a/b)
 // else:      P = (0, c/b), Q = (c/a, 0)
 
-Point<Z> intersect(Line<Z> A, Line<Z> B) {
+Point<Z> intersect(Line<Z> A, Line<Z> B) { // O(1)
     Z qa = (A.Q-A.P) * (B.Q-B.P);
     Z qb = (A.Q-A.P) * (A.Q-B.P);
     if (qa == 0 && qb == 0) return B.P;

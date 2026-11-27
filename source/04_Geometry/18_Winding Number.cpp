@@ -1,4 +1,4 @@
-int pointInPolygon(Point pt, Polygon a) {
+int pointInPolygon(Point pt, Polygon a) { // O(N)
   int n = a.p.size(), winding_number = 0;
   for (int i = 0; i < n; i++) {
     if (pt == a.p[i]) return 0;

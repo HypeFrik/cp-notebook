@@ -14,7 +14,7 @@ struct Halfplane {
   }
 };
 
-vector<Point> hpIntersect(vector<Halfplane> &H, ld bx, ld by) {
+vector<Point> hpIntersect(vector<Halfplane> &H, ld bx, ld by) { // O(NlogN)
   Point box[4] = {Point(bx, by), Point(0, by), Point(0, 0), Point(bx, 0)};
   for (int i = 0; i < 4; i++) {
     Halfplane aux(box[i], box[(i+1) % 4]);

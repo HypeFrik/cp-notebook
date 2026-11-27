@@ -1,4 +1,4 @@
-vi edgeColoring(int N, vector<pii> eds) {
+vi edgeColoring(int N, vector<pii> eds) { // O(VE)
   vi cc(N + 1), ret(eds.size()), fan(N), free(N),
   loc;
   for(pii e : eds) ++cc[e.first], ++cc[e.second];

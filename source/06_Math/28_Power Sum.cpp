@@ -1,4 +1,4 @@
-MintC powerSum(int pwr, int terms) {
+MintC powerSum(int pwr, int terms) { // O(pwr*logMOD)
   vector<MintC> y = {0};
   for (int i = 1; i <= pwr + 1; i++) {
     y.push_back(y.back() + pow(MintC(i), pwr));

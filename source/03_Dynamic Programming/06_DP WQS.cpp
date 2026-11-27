@@ -2,7 +2,7 @@
 // Transition : dp[i] = min({dp[j-1].first + cost(j, i) - C,
 //                           dp[j-1].second + 1})
 // sim returns dp[n]
-// from O(nk) to O(n log n)
+// finds minimum cost for x partition
 int left = min_diff, right = max_diff, bestSim, bestCost, ret;
 while(left <= right){
   int m = (l + r) / 2;

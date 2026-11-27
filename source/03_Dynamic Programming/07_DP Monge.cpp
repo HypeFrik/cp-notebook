@@ -1,6 +1,7 @@
 // Node = j(idx), l(start), r(end)
 // needs cost(l,r)+cost(l+1,r+1) <= cost(l,r+1)+cost(l+1,r)
 // for all l < r 
+// O(N)
 pair<double, int> sim(double jacky){
     vector<pair<double, int>> dp(n + 1, {INF, INF});
     dp[0] = {0, 0};

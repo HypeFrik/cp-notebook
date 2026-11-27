@@ -28,7 +28,7 @@ void pop(Node*& a) {
   a->prop();
   a = merge(a->l, a->r);
 }
-
+// O(E log E)
 pair<ll, vi> dmst(int n, int r, vector<Edge>& g) {
   RollbackUF uf(n);
   vector<Node*> heap(n);

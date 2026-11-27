@@ -27,7 +27,7 @@ int add_string(string const& s) {
   return v;
 }
 int go(int v, char ch);
-int get_link(int v) {
+int get_link(int v) { // O(1) amortized
   if(t[v].link == -1) {
     if(v == 0 || t[v].p == 0)
       t[v].link = 0;
@@ -36,7 +36,7 @@ int get_link(int v) {
   }
   return t[v].link;
 }
-int get_mlink(int v) {
+int get_mlink(int v) { // O(V)
   if(t[v].mlink == -1) {
     if(v == 0 || t[v].p == 0)
       t[v].mlink = 0;
@@ -51,7 +51,7 @@ int get_mlink(int v) {
   }
   return t[v].mlink;
 }
-int go(int v, char ch) {
+int go(int v, char ch) { // O(1) amortized
   int c = ch - 'a';
   if(t[v].go[c] == -1) {
     if(t[v].next[c] != -1)

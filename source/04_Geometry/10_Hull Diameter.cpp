@@ -1,5 +1,5 @@
 typedef Point<ll> P;
-array<P, 2> hullDiameter(vector<P> S) {
+array<P, 2> hullDiameter(vector<P> S) { // O(N)
   int n = S.size(), j = n < 2 ? 0 : 1;
   pair<ll, array<P, 2>> res({0, {S[0], S[0]}});
   For(i, 0, j)

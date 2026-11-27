@@ -21,11 +21,10 @@ ll F(ll n, ll base) {
   }
   return ans;
 }
-ll special_lucas(ll n, ll r, ll base) {
+ll special_lucas(ll n, ll r, ll base) { // O(log^2N)
   p = fprime(base);
   ll pow = E(n, p) - E(n - r, p) - E(r, p);
   ll TOP = fast(p, pow, base) * F(n, base) % base;
   ll BOT = F(r, base) * F(n - r, base) % base;
   return (TOP * fast(BOT, totient(base) - 1, base)) % base;
 }
-//End of Special Lucas

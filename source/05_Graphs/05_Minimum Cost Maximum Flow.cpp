@@ -21,7 +21,7 @@ namespace MCMF {
     adj[E] = u, cap[E] =  0, flw[E] = 0, cst[E] = -co;
     nxt[E] = lst[v], lst[v] = E++;
   }
-  int spfa(int s, int t) {
+  int spfa(int s, int t) { // O(VE)
     fill_n(dst, n, C_INF), dst[s] = 0;
     queue<int> que;
     que.push(s);
@@ -44,7 +44,7 @@ namespace MCMF {
     }
     return dst[t] < C_INF;
   }
-  pair<FlowT, CostT> solve(int s, int t) {
+  pair<FlowT, CostT> solve(int s, int t) { // O(FVE)
     totalCost = 0, totalFlow = 0;
     while(1) {
       if(!spfa(s, t))

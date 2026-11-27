@@ -1,4 +1,5 @@
-ll solve(ll a, ll b, ll m) {
+// smallest x wher a^x = b mod m
+ll solve(ll a, ll b, ll m) { // O(sqrt m)
   a %= m, b %= m; ll n = isqrt(m) + 1;
   ll an = 1;
   for (ll i = 0; i < n; i++) an = mul(an, a, m);

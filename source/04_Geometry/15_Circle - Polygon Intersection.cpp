@@ -1,7 +1,7 @@
 // Dependency: Point dot h
 typedef Point<double> P;
 #define arg(p, q) atan2(p.cross(q), p.dot(q))
-double circlePoly(P c, double r, vector<P> ps) {
+double circlePoly(P c, double r, vector<P> ps) { // O(N)
   auto tri = [&](P p, P q) {
     auto r2 = r * r / 2;
     P d = q - p;

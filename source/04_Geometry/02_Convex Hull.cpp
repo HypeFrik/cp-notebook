@@ -27,13 +27,13 @@ namespace GEOM {
     return sqrt((a.fi - b.fi) * (a.fi - b.fi) +
                 (a.se - b.se) * (a.se - b.se));
   }
-  TD shoelaceX2(vector<Pt>& convHull) {
+  TD shoelaceX2(vector<Pt>& convHull) { // O(N)
     TD ret = 0;
     for(int i = 0, n = convHull.size(); i < n; i++)
       ret += cross(convHull[i], convHull[(i + 1) % n]);
     return ret;
   }
-  vector<Pt> createConvexHull(vector<Pt>& points) {
+  vector<Pt> createConvexHull(vector<Pt>& points) { // O(N log N)
     sort(points.begin(), points.end());
     vector<Pt> ret;
     for(int i = 0; i < points.size(); i++) {
@@ -52,7 +52,7 @@ namespace GEOM {
     }
     return ret;
   }
-  bool isInside(Pt pv, vector<Pt>& x) {
+  bool isInside(Pt pv, vector<Pt>& x) { // O(N)
     //using winding number
     int n = x.size(), wn = 0;
     x.push_back(x[0]);

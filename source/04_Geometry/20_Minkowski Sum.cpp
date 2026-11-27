@@ -1,5 +1,5 @@
 // Polygon vertices must be in counterclockwise order
-void reorderPolygon(vector<Point> &P) {
+void reorderPolygon(vector<Point> &P) { // O(N)
   size_t pos = 0;
   for (size_t i = 1; i < P.size(); i++) {
     if (P[i].y < P[pos].y ||
@@ -8,7 +8,7 @@ void reorderPolygon(vector<Point> &P) {
   }
   rotate(P.begin(), P.begin() + pos, P.end());
 }
-
+// O(N + M)
 vector<Point> minkowskiSum(vector<Point> P, vector<Point> Q){
   reorderPolygon(P); reorderPolygon(Q);
   P.push_back(P[0]); P.push_back(P[1]);

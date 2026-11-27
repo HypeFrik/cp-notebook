@@ -1,4 +1,4 @@
-int build_cen(int nw) {
+int build_cen(int nw) { // O(V log V)
   com_cen(nw, 0); //fungsi untuk itung size subtree
   int siz = sz[nw] / 2;
   bool found = false;

@@ -1,4 +1,5 @@
 // sum_{i = 0..n-1} floor((ai + b) / m)
+// O(log(n + m + a + b))
 ll sum_of_floor(ll n, ll m, ll a, ll b) {
     ll ans = 0;
     if (a >= m) {

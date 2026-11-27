@@ -12,7 +12,7 @@ inline bool compY(const Point& A, const Point& B) {
   return (A.y < B.y || (A.y == B.y && A.x < B.x));
 }
 
-pair<ll, ppp> closest(vector<Point>& V) {
+pair<ll, ppp> closest(vector<Point>& V) { // O(N log N)
   ll ret = 9e18;
   ppp bct;
   int n = V.size(), sgp = 1;

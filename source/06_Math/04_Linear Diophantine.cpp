@@ -10,7 +10,7 @@ ll fix(ll sol, ll rt) {
     ret = ceil(abs(sol - target) / (double)rt);
   return ret;
 }
-ll work(ll a, ll b, ll c) {
+ll work(ll a, ll b, ll c) { // O(log min(a,b))
   ll x, y, g = extg(a, b, x, y);
   ll solX = x * (c / g);
   ll solY = y * (c / g);

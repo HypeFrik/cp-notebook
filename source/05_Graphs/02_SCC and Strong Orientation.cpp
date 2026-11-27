@@ -4,7 +4,7 @@ bool vis[N], ins[N];
 int disc[N], low[N], gr[N];
 stack<int> st;
 int id, grid;
-void scc(int cur, int par) {
+void scc(int cur, int par) { // O(V + E)
   disc[cur] = low[cur] = ++id;
   vis[cur] = ins[cur] = 1;
   st.push(cur);

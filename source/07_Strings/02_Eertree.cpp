@@ -25,7 +25,7 @@ void init_eertree() {
   tree[2].len = 0, tree[2].sufflink = 1;
 }
 
-bool add_letter(int x) {
+bool add_letter(int x) { // O(1)
   int cur = suff, curlen = 0;
   int nw = s[x] - 'a';
   while(1) {

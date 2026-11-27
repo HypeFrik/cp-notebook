@@ -7,7 +7,7 @@ vector<array<int,3>> Edges;
 bool sortpoint(Pos a, Pos b) {
   return (a.x != b.x) ? a.x > b.x : a.y > b.y;
 }
-int GetNearest(int x) {
+int GetNearest(int x) { // O(log N)
   int ret = -1;
   for(int i = x; i >= 1; i -= i&-i) {
     if(BIT[i] != -1 && (ret == -1 || p[BIT[i]].sum < p[ret].sum))
@@ -15,12 +15,12 @@ int GetNearest(int x) {
   }
   return ret;
 }
-void Insert(int x, int id) {
+void Insert(int x, int id) { // O(log N)
   for(int i = x; i <= (int)BIT.size() - 1; i += i&-i) {
     if(BIT[i] == -1 || p[id].sum < p[BIT[i]].sum) BIT[i] = id;
   }
 }
-void AddEdges() {
+void AddEdges() { // O(N log N)
   vector<int> axis;
   axis.pb(INT_MIN);
   For(i,0,n)axis.pb(p[i].dif);

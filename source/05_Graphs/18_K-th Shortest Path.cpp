@@ -6,7 +6,7 @@ const int MAXK = 40;
 vector< pair<int, int> > g[MAXN];
 priority_queue< pair<int, int> >pq;
 int visit[MAXN], n, k;
-
+// O(kE log kE)
 int solve(int s, int t) {
   FILL(visit, 0);
   pq.push(mp(0, s));
